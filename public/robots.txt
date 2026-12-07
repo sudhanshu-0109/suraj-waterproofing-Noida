@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Set VITE_SITE_URL at build time and uncomment Sitemap once the production domain is live:
+# Sitemap: https://your-production-domain.in/sitemap.xml

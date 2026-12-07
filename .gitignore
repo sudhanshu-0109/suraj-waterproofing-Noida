@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+
+# Build & typecheck artifacts
+dist/
+dist-ssr/
+build/
+coverage/
+*.tsbuildinfo
+
+# Environment & local secrets (keep .env.example tracked)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.*.local
+*.local
+*.pem
+*.key
+*.crt
+*.p12
+*service-account*.json
+*credentials*.json
+
+# Deployment & test scratch directories
+.vercel/
+.tmp-qa-*
+
+# Raw client media archive & design reference video (not used at runtime; assets optimized in src/assets & public/)
+media/
+UI-Design.mp4
+
+# Logs, OS & editor files
+logs/
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo

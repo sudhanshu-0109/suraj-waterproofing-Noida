@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --surface-white: #ffffff;
+  --surface-cream: #fdf9f3;
+  --surface-mint: #e8f8fa;
+  --surface-nav: #d5e7e9;
+  --ink-primary: #0a2b37;
+  --ink-footer: #0c2b37;
+  --teal-primary: #09757f;
+  --teal-dark: #0d4a54;
+  --teal-light: #1b8e9d;
+  --gold-accent: #e9ba42;
+}
+
+@layer base {
+  html {
+    background-color: var(--surface-white);
+    color: var(--ink-primary);
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    scroll-padding-top: 5.5rem;
+  }
+
+  h1,
+  h2 {
+    font-family: "Playfair Display", Georgia, serif;
+    letter-spacing: -0.02em;
+  }
+
+  h3,
+  h4 {
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    letter-spacing: -0.015em;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid #09757f;
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .ref-card {
+    background-color: #ffffff;
+    border: 1px solid rgba(10, 43, 55, 0.08);
+    box-shadow: 0 10px 30px -8px rgba(10, 43, 55, 0.08),
+      0 2px 6px -1px rgba(10, 43, 55, 0.04);
+  }
+
+  .ref-teal-gradient {
+    background: linear-gradient(125deg, #0d4a54 0%, #146a75 54%, #1b8e9d 100%);
+  }
+
+  .ref-gold-gradient {
+    background: linear-gradient(90deg, #daaf47 0%, #e9ba42 100%);
+  }
+
+  .ref-mint-gradient {
+    background: linear-gradient(180deg, #e8f8fa 0%, #f4fcfd 100%);
+  }
+
+  .pb-safe {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+}
+
+/* Lenis recommended base styles */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee-reverse {
+  animation: marquee-scroll 38s linear infinite reverse;
+}
+
+@keyframes water-fill {
+  0% {
+    width: 12%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+.animate-water-fill {
+  animation: water-fill 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
