@@ -77,7 +77,7 @@ SurajKumar_Waterproofing/
 │   ├── og-image.jpg                # Social preview metadata image
 │   ├── robots.txt                  # Search engine crawl rules (updated during build if VITE_SITE_URL is set)
 │   ├── sitemap.xml                 # XML sitemap template (populated during build if VITE_SITE_URL is set)
-│   ├── images/waterproofing/       # Asset requirements manifest for custom AI/studio visuals
+│   ├── images/waterproofing/       # 3-stage cross-section WebP illustrations (slab seepage, barrier, droplet deflection)
 │   └── videos/                     # On-demand field application video clips (.mp4)
 ├── scripts/
 │   ├── prerender.mjs               # Build-time SSR HTML prerendering & canonical/sitemap injection
@@ -206,7 +206,7 @@ These entries exist solely to demonstrate layout and service-category coverage d
 
 ---
 
-## Visual Showcase & Pending Studio Assets
+## Visual Showcase & Media Assets
 
 Rendered screenshots are not stored inside the repository tree. When preparing release documentation, captures may be archived under a dedicated `docs/screenshots/` folder across:
 
@@ -214,7 +214,7 @@ Rendered screenshots are not stored inside the repository tree. When preparing r
 - Three-stage slab cross-section (`1280×720`)
 - Mobile services & sticky action bar (`390×844` and `320×568`)
 
-Custom studio/AI illustration specifications for upgrading the cross-section diagrams and service cards are documented in [`public/images/waterproofing/ASSET_REQUIREMENTS.md`](public/images/waterproofing/ASSET_REQUIREMENTS.md).
+All core visuals are bundled and optimised as WebP assets across `public/images/waterproofing/` (3-stage technical cross-section diagrams) and `src/assets/img/` (service spotlight visuals, before & after site comparisons, and field gallery photos).
 
 ---
 
@@ -245,5 +245,4 @@ CodeFlow Web Solutions engineered the UI architecture, responsive implementation
 
 - Replace demonstration testimonials with live Google Business Profile reviews.
 - Connect `VITE_SITE_URL` after domain registration to activate canonical URLs and XML sitemap indexing.
-- Confirm individual service method details (`verified: true`) and working hours (`isHoursVerified: true`) with the client.
-- Swap in custom cross-section and category visuals listed in `public/images/waterproofing/ASSET_REQUIREMENTS.md`.
+- Confirm exact working hours and update individual service method verification flags (`verified: true`) as approved by the client.

@@ -2,7 +2,7 @@ import bathroomImg from "../assets/img/bathroom-raw-prep.webp";
 import basementImg from "../assets/img/basement-retaining-wall.webp";
 import customImg from "../assets/img/interior-damp-wall-coat.webp";
 import industrialImg from "../assets/img/industrial-tpo-membrane.webp";
-import terraceImg from "../assets/img/terrace-pu-finished.webp";
+import terraceImg from "../assets/img/terrace-service.webp";
 import tankImg from "../assets/img/shaft-parapet-coating.webp";
 import type { Service } from "./types";
 
@@ -22,7 +22,7 @@ export const SERVICES: Service[] = [
     waText: "Terrace and Roof Waterproofing",
     verified: false,
     previewImage: terraceImg,
-    previewAlt: "Finished polyurethane waterproof coating on an open terrace",
+    previewAlt: "Smooth waterproof elastomeric membrane coating applied across a residential concrete terrace slab, drain, and parapet walls",
   },
   {
     id: "bathroom",
@@ -35,7 +35,7 @@ export const SERVICES: Service[] = [
     waText: "Bathroom and Toilet Waterproofing",
     verified: false,
     previewImage: bathroomImg,
-    previewAlt: "Bathroom floor and wall preparation prior to internal waterproofing",
+    previewAlt: "Bathroom floor slab and lower walls sealed with waterproof membrane around plumbing traps",
   },
   {
     id: "basement",
@@ -48,7 +48,7 @@ export const SERVICES: Service[] = [
     waText: "Basement Waterproofing",
     verified: false,
     previewImage: basementImg,
-    previewAlt: "Exterior retaining wall treatment in a basement excavation pit",
+    previewAlt: "Underground basement concrete retaining wall protected with waterproof membrane and drainage sheet",
   },
   {
     id: "water-tank",
@@ -61,7 +61,7 @@ export const SERVICES: Service[] = [
     waText: "Water Tank Waterproofing",
     verified: false,
     previewImage: tankImg,
-    previewAlt: "Protective waterproof coating applied on tank and parapet walls",
+    previewAlt: "Grey elastomeric waterproof membrane coating applied on a cylindrical concrete water tank",
   },
   {
     id: "industrial",
@@ -74,7 +74,7 @@ export const SERVICES: Service[] = [
     waText: "Industrial and Commercial Waterproofing",
     verified: false,
     previewImage: industrialImg,
-    previewAlt: "White waterproof membrane sheet installation on a commercial deck",
+    previewAlt: "Large-scale industrial roof deck and HVAC plinths undergoing liquid waterproofing membrane application",
   },
   {
     id: "custom",
@@ -87,6 +87,6 @@ export const SERVICES: Service[] = [
     waText: "Custom Waterproofing Solutions",
     verified: false,
     previewImage: customImg,
-    previewAlt: "Interior brick wall treated with cementitious waterproofing coat",
+    previewAlt: "Tailored waterproofing with fiberglass mesh and liquid membrane around complex pipe and roof junctions",
   },
 ];
