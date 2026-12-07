@@ -6,10 +6,11 @@ Official web platform for **Suraj Kumar Waterproofing**, designed and engineered
 | --- | --- |
 | **Client** | Suraj Kumar Waterproofing |
 | **Development Partner** | CodeFlow Web Solutions |
+| **Live Production URL** | https://suraj-kumar-waterproofing.vercel.app/ |
 | **Primary Location** | Khora Village, Noida, Uttar Pradesh (~20 km NCR radius) |
 | **Application Type** | Single-Page React + TypeScript Web Application with Static Prerendering |
-| **Target Deployment** | Vercel (Static Vite Build) |
-| **Current Status** | Pre-deployment ready (prototype content includes sample demonstration testimonials and method-confirmation labels where pending client sign-off) |
+| **Hosting Platform** | Vercel (Static Vite Build) |
+| **Current Status** | Deployed live on Vercel (HTTP 200 verified; demonstration testimonials and method-confirmation labels active until client final sign-off) |
 
 ---
 
@@ -41,8 +42,8 @@ This website is built to solve three core business needs:
 ### Implemented Platform Features
 
 - **Responsive Navigation**: Fixed header navigation with smooth anchor jumping, mobile enquiry drawer, tablet/mobile slide-down menu with `Escape` key support and background scroll lock.
-- **Interactive Seepage Cross-Section (`#story`)**: Three-stage technical cross-section progression (*01. Slab Seepage*, *02. Waterproof Barrier*, *03. Droplet Deflection*) driven by GSAP `ScrollTrigger` once centered on desktop viewports, with touch stage controls on mobile.
-- **Service Grid, Mobile Carousel & Zone Spotlight (`#services`)**: Six responsive service cards paired with a desktop/tablet Service Application Spotlight and a touch-friendly Embla Carousel on mobile screens.
+- **Interactive Seepage Cross-Section (`#story`)**: Three-stage architectural cross-section WebP progression (*01. Slab Seepage*, *02. Waterproof Barrier*, *03. Droplet Deflection*) in `public/images/waterproofing/` driven by GSAP `ScrollTrigger` once centered on desktop viewports, with touch stage controls on mobile.
+- **Service Grid, Mobile Carousel & Zone Spotlight (`#services`)**: Six responsive service cards with custom category visuals paired with a desktop/tablet **Service Application Spotlight** and a touch-friendly Embla Carousel on mobile screens.
 - **Before & After Comparison & Field Archive (`#projects`)**: Interactive drag-to-compare surface views (`react-compare-slider`), a 6-card field photography gallery, and click-to-load site application video clips.
 - **Materials Landscape (`#brands`)**: Dual-row marquee highlighting the confirmed starting brand (`Dr. Fixit`) alongside market-reference brands with clear attribution disclaimers.
 - **Inspection-First Workflow (`#process`)**: Six-step workflow (*Enquiry → Inspection → Diagnosis → Quote → Work → Handover*) with centered horizontal track scrolling on desktop.
@@ -64,7 +65,7 @@ This website is built to solve three core business needs:
 | **UI & Media Components** | Lucide React (`^0.468.0`), Embla Carousel React (`^8.5.1`), React Compare Slider (`^3.1.0`) |
 | **Linting & Quality Checks** | ESLint 9 (`eslint.config.js`), TypeScript ESLint, `scripts/verify-content.mjs` |
 | **Backend Services** | None — purely static frontend with client-side deep-link contact routing |
-| **Hosting Platform** | Vercel (`vercel.json` configured for Vite static output + SPA rewrite) |
+| **Hosting Platform** | Vercel (`https://suraj-kumar-waterproofing.vercel.app/`, configured in `vercel.json`) |
 
 ---
 
@@ -166,7 +167,7 @@ All configurable variables are listed in [`.env.example`](.env.example):
 | Variable | Required | Scope | Purpose |
 | --- | --- | --- | --- |
 | `VITE_GA_MEASUREMENT_ID` | Optional | Public (Browser) | Google Analytics 4 Measurement ID (`G-XXXXXXXXXX`). Legacy fallback `VITE_GA4_ID` is also read by `src/lib/analytics.ts`. |
-| `VITE_SITE_URL` | Optional (Recommended for Production) | Build + Browser | Canonical domain URL without trailing slash (for example `https://example.in`). Used during `npm run build` to inject `<link rel="canonical">`, `og:url`, and populate `dist/sitemap.xml` and `dist/robots.txt`. |
+| `VITE_SITE_URL` | Optional (Recommended for Production) | Build + Browser | Canonical domain URL without trailing slash (for example `https://suraj-kumar-waterproofing.vercel.app` or a custom domain). Used during `npm run build` to inject `<link rel="canonical">`, `og:url`, and populate `dist/sitemap.xml` and `dist/robots.txt`. |
 
 ### Security Guidelines
 
@@ -178,17 +179,18 @@ All configurable variables are listed in [`.env.example`](.env.example):
 
 ## Vercel Deployment Guide
 
-1. Push the repository to your GitHub account (verify `media/` and `UI-Design.mp4` remain excluded by `.gitignore`).
-2. Log in to **Vercel** and click **Add New → Project**, then import the GitHub repository.
-3. Confirm the detected build settings (also declared in [`vercel.json`](vercel.json)):
+**Production Deployment:** https://suraj-kumar-waterproofing.vercel.app/ (verified live, `HTTP 200`).
+
+1. Push updates to the connected GitHub repository (verify `media/` and `UI-Design.mp4` remain excluded by `.gitignore`).
+2. Vercel automatically builds from the detected `Vite` configuration declared in [`vercel.json`](vercel.json):
    - **Framework Preset**: `Vite`
    - **Install Command**: `npm install`
    - **Build Command**: `npm run build`
    - **Output Directory**: `dist`
-4. Under **Environment Variables**, add `VITE_SITE_URL` once your production domain is connected (and optionally `VITE_GA_MEASUREMENT_ID`).
-5. Click **Deploy** and verify after deployment:
-   - Homepage loads over HTTPS with zero console errors.
-   - `robots.txt`, `sitemap.xml`, and security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`) are active.
+3. Under **Project Settings → Environment Variables**, set `VITE_SITE_URL` to `https://suraj-kumar-waterproofing.vercel.app` (or your custom domain once connected) and optionally `VITE_GA_MEASUREMENT_ID`, then redeploy so `dist/index.html` canonical tags, `dist/sitemap.xml`, and `dist/robots.txt` reflect that domain.
+4. Post-deployment verification checklist:
+   - Live site (`https://suraj-kumar-waterproofing.vercel.app/`) serves over HTTPS with zero console errors.
+   - `robots.txt`, `sitemap.xml`, and security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`) are active.
    - Contact links (`tel:+916209378221`, WhatsApp `916209378221`, `mailto:surajkumarwaterproofing@gmail.com`) launch as expected.
    - All four videos under `/videos/` load on demand when clicked.
 
@@ -243,6 +245,6 @@ CodeFlow Web Solutions engineered the UI architecture, responsive implementation
 
 ### Planned Future Enhancements (Not Yet Implemented)
 
-- Replace demonstration testimonials with live Google Business Profile reviews.
-- Connect `VITE_SITE_URL` after domain registration to activate canonical URLs and XML sitemap indexing.
+- Replace demonstration testimonials in `src/data/reviews.ts` with verified Google Business Profile / client reviews.
+- Point `VITE_SITE_URL` to a dedicated custom domain if/when migrated off `suraj-kumar-waterproofing.vercel.app`.
 - Confirm exact working hours and update individual service method verification flags (`verified: true`) as approved by the client.
