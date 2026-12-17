@@ -1,11 +1,11 @@
 # Suraj Kumar Waterproofing
 
-Official web platform for **Suraj Kumar Waterproofing**, designed and engineered by **CodeFlow Web Solutions** for structural waterproofing enquiry generation across **Khora Village, Noida, and nearby Delhi NCR (~20 km service radius)**.
+Official web platform for **Suraj Kumar Waterproofing**, designed and engineered by **[groww-it](https://groww-it.com/)** for structural waterproofing enquiry generation across **Khora Village, Noida, and nearby Delhi NCR (~20 km service radius)**.
 
 | Attribute | Details |
 | --- | --- |
 | **Client** | Suraj Kumar Waterproofing |
-| **Development Partner** | CodeFlow Web Solutions |
+| **Development Partner** | [groww-it](https://groww-it.com/) |
 | **Live Production URL** | https://suraj-kumar-waterproofing.vercel.app/ |
 | **Primary Location** | Khora Village, Noida, Uttar Pradesh (~20 km NCR radius) |
 | **Application Type** | Single-Page React + TypeScript Web Application with Static Prerendering |
@@ -223,9 +223,9 @@ All core visuals are bundled and optimised as WebP assets across `public/images/
 ## Project Ownership & Development Partner
 
 - **Client**: **Suraj Kumar Waterproofing** (Khora Village, Noida, Uttar Pradesh)
-- **Technology & Development Partner**: **CodeFlow Web Solutions**
+- **Technology & Development Partner**: **[groww-it](https://groww-it.com/)**
 
-CodeFlow Web Solutions engineered the UI architecture, responsive implementation, SEO prerendering pipeline, and deployment configuration delivered in this repository.
+groww-it engineered the UI architecture, responsive implementation, SEO prerendering pipeline, and deployment configuration delivered in this repository.
 
 ---
 

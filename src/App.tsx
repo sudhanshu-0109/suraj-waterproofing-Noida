@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import brandLogoNav from "./assets/img/brand-logo-nav.webp";
+import growwItPartnerBadge from "./assets/img/groww-it-partner-badge.webp";
 import { Areas } from "./components/sections/Areas";
 import { Brands } from "./components/sections/Brands";
 import { Contact } from "./components/sections/Contact";
@@ -135,8 +136,31 @@ export function App() {
               </p>
               <p className="text-[11px] text-tealbrand-mint/85 pt-1">
                 Technology &amp; Development Partner:{" "}
-                <strong className="text-white">CodeFlow Web Solutions</strong>
+                <a
+                  href="https://groww-it.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-bold text-white hover:text-gold underline decoration-white/30 underline-offset-2 transition-colors"
+                >
+                  groww-it
+                </a>
               </p>
+              <a
+                href="https://groww-it.com/work/suraj-waterproofing/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="groww-it case study for Suraj Kumar Waterproofing"
+                className="inline-block w-full max-w-[288px] rounded-xl bg-cream overflow-hidden border border-white/15 shadow-sm hover:opacity-95 transition-opacity focus-visible:outline-white"
+              >
+                <img
+                  src={growwItPartnerBadge}
+                  alt="Designed and grown by groww-it for Suraj Kumar Waterproofing"
+                  loading="lazy"
+                  width={680}
+                  height={251}
+                  className="w-full h-auto block"
+                />
+              </a>
             </div>
 
             <div className="lg:col-span-3 space-y-2">
@@ -236,7 +260,18 @@ export function App() {
             <p>
               © {new Date().getFullYear()} {SITE.name}. All rights reserved.
             </p>
-            <p>Engineered by CodeFlow Web Solutions • Khora, Noida &amp; Delhi NCR</p>
+            <p>
+              Engineered by{" "}
+              <a
+                href="https://groww-it.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-slate-200 hover:text-gold underline decoration-white/25 underline-offset-2 transition-colors"
+              >
+                groww-it
+              </a>{" "}
+              • Khora, Noida &amp; Delhi NCR
+            </p>
           </div>
         </div>
       </footer>
