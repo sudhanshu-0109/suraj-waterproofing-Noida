@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import brandLogoNav from "./assets/img/brand-logo-nav.webp";
-import growwItPartnerBadge from "./assets/img/groww-it-partner-badge.webp";
+import growwItCaseStudy from "./assets/img/groww-it-case-study.webp";
 import { Areas } from "./components/sections/Areas";
 import { Brands } from "./components/sections/Brands";
 import { Contact } from "./components/sections/Contact";
@@ -122,7 +122,8 @@ export function App() {
                   <img
                     src={brandLogoNav}
                     alt={`${SITE.name} logo`}
-                    loading="lazy"
+                    decoding="async"
+                    fetchPriority="low"
                     width={320}
                     height={213}
                     className="w-full h-full object-contain"
@@ -153,9 +154,10 @@ export function App() {
                 className="inline-block w-full max-w-[288px] rounded-xl bg-cream overflow-hidden border border-white/15 shadow-sm hover:opacity-95 transition-opacity focus-visible:outline-white"
               >
                 <img
-                  src={growwItPartnerBadge}
+                  src={growwItCaseStudy}
                   alt="Designed and grown by groww-it for Suraj Kumar Waterproofing"
-                  loading="lazy"
+                  decoding="async"
+                  fetchPriority="low"
                   width={680}
                   height={251}
                   className="w-full h-auto block"
