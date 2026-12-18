@@ -22,18 +22,24 @@ export function Hero() {
 
       <div className="relative mx-auto max-w-7xl w-full px-4 sm:px-6 grid lg:grid-cols-12 gap-7 sm:gap-8 lg:gap-10 items-center">
         <div className="lg:col-span-5 space-y-4 sm:space-y-5">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold text-tealbrand-mint leading-snug">
-            <ShieldCheck className="w-4 h-4 text-gold shrink-0" />
+          <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold text-tealbrand-mint leading-snug">
+            <ShieldCheck className="w-4 h-4 text-gold shrink-0" aria-hidden="true" />
             <span>{SITE.region} • Structural Waterproofing</span>
-          </div>
+          </p>
 
-          <h1 className="hero-reveal font-display text-[30px] min-[375px]:text-4xl sm:text-5xl font-bold text-white leading-[1.12]">
-            Stop Seepage Before It Reaches Your Structure.
+          <h1 className="hero-reveal text-white">
+            <span className="block font-sans text-xs sm:text-sm font-bold uppercase tracking-[0.14em] text-gold mb-2.5">
+              Professional Waterproofing Services in Noida &amp; Delhi NCR
+            </span>
+            <span className="block font-display text-[30px] min-[375px]:text-4xl sm:text-5xl font-bold leading-[1.12]">
+              Stop Seepage Before It Reaches Your Structure.
+            </span>
           </h1>
 
           <p className="hero-reveal text-[15px] sm:text-[17px] text-tealbrand-mint/90 max-w-xl leading-relaxed">
-            Site-assessed terrace, bathroom, basement, and tank waterproofing across Khora, Noida,
-            and Delhi NCR. Book an inspection directly on WhatsApp or phone.
+            Site-assessed waterproofing solutions for terrace, roof, bathroom, basement, and water
+            tank leakage across Khora, Noida, and nearby Delhi NCR. Book a site inspection directly
+            via WhatsApp or phone.
           </p>
 
           <p className="text-xs sm:text-sm font-semibold text-gold">
@@ -63,7 +69,7 @@ export function Hero() {
             <div className="rounded-xl sm:rounded-2xl overflow-hidden bg-white aspect-[880/586]">
               <img
                 src={brandLogoBanner}
-                alt="Suraj Kumar Waterproofing — Serving Noida and Delhi NCR"
+                alt="Suraj Kumar portrait beside coated terrace and roof waterproofing site photos under the Suraj Kumar Waterproofing brand banner"
                 width={880}
                 height={586}
                 loading="eager"

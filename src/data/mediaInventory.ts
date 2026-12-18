@@ -1,9 +1,11 @@
 import bitumenCoat from "../assets/img/industrial-bitumen-coat.webp";
 import expansionJoint from "../assets/img/industrial-expansion-joint.webp";
+import industrialTpoMembrane from "../assets/img/industrial-tpo-membrane.webp";
 import meshSlurry from "../assets/img/industrial-mesh-slurry.webp";
 import pondingTest from "../assets/img/terrace-ponding-test.webp";
 import dismantling from "../assets/img/terrace-dismantling.webp";
 import commercialCoated from "../assets/img/terrace-commercial-coated.webp";
+import groutingPackers from "../assets/img/grouting-packers-ceiling.webp";
 
 export type MediaAssetItem = {
   id: string;
@@ -81,6 +83,7 @@ export const FIELD_VIDEOS: MediaAssetItem[] = [
     sourceFile: "media/VID-20261202-WA0099.mp4",
     type: "video",
     src: "/videos/tpo-seam-welding.mp4",
+    poster: industrialTpoMembrane,
   },
   {
     id: "vid-mesh-slurry",
@@ -89,6 +92,7 @@ export const FIELD_VIDEOS: MediaAssetItem[] = [
     sourceFile: "media/VID-20261202-WA0083.mp4",
     type: "video",
     src: "/videos/mesh-slurry-application.mp4",
+    poster: meshSlurry,
   },
   {
     id: "vid-grouting",
@@ -97,6 +101,7 @@ export const FIELD_VIDEOS: MediaAssetItem[] = [
     sourceFile: "media/VID-20261202-WA0086.mp4",
     type: "video",
     src: "/videos/pressure-grouting.mp4",
+    poster: groutingPackers,
   },
   {
     id: "vid-gutter",
@@ -105,5 +110,6 @@ export const FIELD_VIDEOS: MediaAssetItem[] = [
     sourceFile: "media/VID-20261202-WA0070.mp4",
     type: "video",
     src: "/videos/gutter-membrane-coat.mp4",
+    poster: commercialCoated,
   },
 ];

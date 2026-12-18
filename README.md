@@ -28,6 +28,19 @@ This website is built to solve three core business needs:
 
 ## Services & Features
 
+### Prerendered Routes & Keyword Mapping
+
+| URL Path | Primary Target Keyword | Role |
+| --- | --- | --- |
+| `/` | `Waterproofing services in Noida` / `Waterproofing contractor in Noida` | Homepage overview, leakage diagnostic table, process, area map, FAQs & enquiry builder |
+| `/terrace-roof-waterproofing-noida/` | `Terrace waterproofing in Noida` | Concrete roof leakage, ponding, screed slope & parapet waterproofing |
+| `/bathroom-waterproofing-noida/` | `Bathroom waterproofing in Noida` | Wet-area sunken slabs, floor traps, pipe sleeves & bedroom wall dampness |
+| `/basement-waterproofing-noida/` | `Basement waterproofing in Noida` | Retaining wall dampness, positive/negative-side treatment & pressure grouting |
+| `/water-tank-waterproofing-noida/` | `Water tank waterproofing in Noida` | Internal sealing for overhead and underground RCC water storage tanks |
+| `/industrial-waterproofing-noida/` | `Industrial waterproofing in Noida` | Factory sheds, podium decks, parking slabs & expansion joint protection |
+| `/wall-seepage-treatment-noida/` | `Wall seepage treatment in Noida` | Interior wall dampness, balconies, exterior cracks & plumbing shaft leakage |
+| `/404.html` | `noindex,nofollow` | Genuine 404 fallback page served for unknown routes |
+
 ### Waterproofing Service Categories
 
 | Service | Scope Overview |
@@ -49,7 +62,7 @@ This website is built to solve three core business needs:
 - **Inspection-First Workflow (`#process`)**: Six-step workflow (*Enquiry → Inspection → Diagnosis → Quote → Work → Handover*) with centered horizontal track scrolling on desktop.
 - **Service Area Coverage Map (`#areas`)**: Interactive SVG locality map centered on Khora Village, Noida, showing an approximate `20 km` radius across core and confirmation-required NCR zones.
 - **Smart Enquiry Builder & Sticky Contact Bar (`#contact`)**: Interactive form validating locality/pincode and callback digits, generating live message previews in English or Hinglish with one-tap `WhatsApp`, `Call`, `SMS`, and `Email` launch links, backed by a mobile sticky contact bar and contact modal sheet.
-- **Static SEO Prerendering**: Build-time SSR HTML prerendering (`scripts/prerender.mjs`), `LocalBusiness` and `FAQPage` JSON-LD schemas, and automated build verification (`scripts/verify-content.mjs`).
+- **Static SEO Prerendering & Service Landing Pages**: Build-time SSR HTML prerendering (`scripts/prerender.mjs`) generating `/`, six dedicated service landing pages, and `404.html` with route-specific metadata (`src/data/seo.ts`), unified `@graph` JSON-LD (`Organization`, `WebSite`, `HomeAndConstructionBusiness`, `Service`, `WebPage`, `BreadcrumbList`, `FAQPage`), `sitemap.xml`, `robots.txt`, `llms.txt`, and automated post-build verification (`scripts/verify-content.mjs`).
 
 ---
 
@@ -167,7 +180,7 @@ All configurable variables are listed in [`.env.example`](.env.example):
 | Variable | Required | Scope | Purpose |
 | --- | --- | --- | --- |
 | `VITE_GA_MEASUREMENT_ID` | Optional | Public (Browser) | Google Analytics 4 Measurement ID (`G-XXXXXXXXXX`). Legacy fallback `VITE_GA4_ID` is also read by `src/lib/analytics.ts`. |
-| `VITE_SITE_URL` | Optional (Recommended for Production) | Build + Browser | Canonical domain URL without trailing slash (for example `https://suraj-kumar-waterproofing.vercel.app` or a custom domain). Used during `npm run build` to inject `<link rel="canonical">`, `og:url`, and populate `dist/sitemap.xml` and `dist/robots.txt`. |
+| `VITE_SITE_URL` | **Required for Production (`npm run build`)** | Build + Browser | Canonical domain URL without trailing slash (for example `https://suraj-kumar-waterproofing.vercel.app` or a custom domain). `scripts/prerender.mjs` fails production builds if missing or invalid, and injects `<link rel="canonical">`, `og:url`, absolute `og:image`, and generates `dist/sitemap.xml`, `dist/robots.txt`, and `dist/llms.txt`. |
 
 ### Security Guidelines
 
@@ -196,15 +209,15 @@ All configurable variables are listed in [`.env.example`](.env.example):
 
 ---
 
-## Sample Testimonials Disclaimer
+## Client Testimonials & Google Business Profile
 
-The **Client Stories** section (`#reviews`, data stored in `src/data/reviews.ts`) currently displays **fictional demonstration entries** clearly marked on screen with **`Sample Reviews – For Demonstration Only`** and **`Demo Sample`** labels.
+The **Client Stories** section (`#reviews`, data stored in `src/data/reviews.ts`) is currently hidden (`SITE.showSampleReviews = false`, `REVIEWS = []`) after removing the earlier demonstration entries. The verified Google Business Profile (`https://share.google/0jGYMS4Sz65XUqpdA`) is linked in the Contact section, Footer, and JSON-LD `sameAs`.
 
-These entries exist solely to demonstrate layout and service-category coverage during prototype review. Before presenting the section as verified customer feedback:
+To display 3–4 genuine customer reviews on the website:
 
-1. Replace the entries in `src/data/reviews.ts` with genuine customer reviews collected with reviewer consent.
-2. Update `isSample: false`, `consent: true`, and supply each verified permalink `url`.
-3. Optionally connect `googleProfileUrl` and `isGbpConnected: true` in `src/data/site.ts`.
+1. Add 3–4 genuine consented customer reviews in `src/data/reviews.ts`.
+2. Set `isSample: false`, `consent: true`, and supply each genuine permalink `url`.
+3. `src/components/sections/Reviews.tsx` automatically renders up to 4 verified consented entries.
 
 ---
 
@@ -243,8 +256,36 @@ groww-it engineered the UI architecture, responsive implementation, SEO prerende
 | Add Before & After photos or field videos | `src/data/projects.ts` & `src/data/mediaInventory.ts` |
 | Keep dependencies updated | Run `npm outdated`, apply tested updates cleanly, and re-run `npm run build` |
 
+### SEO, Structured Data & Verification Architecture
+
+- **Metadata (`src/data/seo.ts`, `index.html`)**: `getPageMeta()` resolves unique title, meta description, robots directives, `en_IN` locale, `IN-UP` geo tags, and Open Graph / Twitter metadata for `/`, all 6 landing pages, and `/404.html`.
+- **Structured Data (`src/components/seo/StructuredData.tsx`)**: Outputs a single JSON-LD `@graph` generated directly from `src/data/*`, containing `Organization`, `WebSite`, `HomeAndConstructionBusiness`, all 6 `Service` entities, `WebPage`, `BreadcrumbList` (on landing pages), and `FAQPage` matching visible DOM FAQs. Excludes unverified ratings, reviews, coordinates, opening hours, and prices.
+- **Prerendering & Routing (`scripts/prerender.mjs`, `vercel.json`)**: Prerenders all routes at build time with `trailingSlash: true` and no catch-all SPA rewrite so unknown URLs return HTTP 404 via `dist/404.html`.
+- **Crawl & AI Discovery (`public/robots.txt`, `public/sitemap.xml`, `public/llms.txt`)**: `dist/sitemap.xml` lists all 7 indexable routes without synthetic `<lastmod>` dates. `public/robots.txt` documents configurable AI crawler rules (`GPTBot`, `OAI-SearchBot`, `ClaudeBot`, `PerplexityBot`, `Google-Extended`) pending owner decision while keeping `Googlebot` allowed. `public/llms.txt` provides concise factual business and service summaries without demo reviews or unverified claims.
+- **Verification (`scripts/verify-content.mjs`)**: Validates all prerendered pages for single `<h1>`, unique title/description, canonical URLs, JSON-LD syntax and `@graph` integrity, FAQ-to-DOM parity, internal link resolution, sitemap/robots/`llms.txt` checks, and banned-phrase scanning.
+
+### Owner-Confirmation Checklist
+
+Confirmed and active:
+- Full business address & PIN code (`Karan Vihar, Shiv Park, Khora Colony, Sector 62A, Ghaziabad, Noida, Uttar Pradesh 201020, India`)
+- Core service hub (`Khora Village, Noida`, ~20 km surrounding area)
+- Contact phone/WhatsApp (`+91 62093 78221`), email (`surajkumarwaterproofing@gmail.com`), and Google Business Profile (`https://share.google/0jGYMS4Sz65XUqpdA`)
+- Brand association (`Dr. Fixit` only)
+
+Still pending owner confirmation:
+
+1. Exact geographic coordinates (`latitude` / `longitude`), if desired.
+2. Business operating hours (`src/data/site.ts`).
+3. Tier 2 and Tier 3 NCR service localities (`src/data/areas.ts`).
+4. Confirmed waterproofing methods and materials per service (`verified: true` in `src/data/services.ts`).
+5. RCC water tank coating suitability before making any drinking-water-safe claim.
+6. Confirmed inspection-to-handover process steps (`src/data/faqs.ts`).
+7. 3–4 genuine consented Google Business Profile reviews (`src/data/reviews.ts`).
+8. AI crawler access policy in `public/robots.txt` / `scripts/prerender.mjs`.
+9. Custom domain registration/connection and `VITE_SITE_URL` update in Vercel Project Settings (currently retaining `https://suraj-kumar-waterproofing.vercel.app`).
+
 ### Planned Future Enhancements (Not Yet Implemented)
 
-- Replace demonstration testimonials in `src/data/reviews.ts` with verified Google Business Profile / client reviews.
-- Point `VITE_SITE_URL` to a dedicated custom domain if/when migrated off `suraj-kumar-waterproofing.vercel.app`.
+- Add 3–4 genuine consented Google Business Profile / client reviews to `src/data/reviews.ts`.
+- Point `VITE_SITE_URL` to a dedicated custom domain once registered, connected, and ready for production.
 - Confirm exact working hours and update individual service method verification flags (`verified: true`) as approved by the client.

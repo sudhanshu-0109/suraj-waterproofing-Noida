@@ -1,18 +1,23 @@
 import { MessageCircle, MessageSquareText, Phone } from "lucide-react";
+import type { Lead } from "../../lib/contact";
 import { ContactButton } from "./ContactButton";
 
 type StickyBarProps = {
   onOpenSheet: () => void;
+  lead?: Lead;
 };
 
-export function StickyBar({ onOpenSheet }: StickyBarProps) {
+export function StickyBar({ onOpenSheet, lead }: StickyBarProps) {
+  const fabLead: Lead = lead ?? { source: "floating-fab" };
+  const barLead: Lead = lead ?? { source: "sticky-bar" };
+
   return (
     <>
       {/* Desktop circular WhatsApp FAB matching reference video */}
       <div className="fixed bottom-6 right-6 z-40 hidden md:block">
         <ContactButton
           channel="whatsapp"
-          lead={{ source: "floating-fab" }}
+          lead={fabLead}
           label=""
           ariaLabel="Chat on WhatsApp"
           icon={<MessageCircle className="w-7 h-7" />}
@@ -29,14 +34,14 @@ export function StickyBar({ onOpenSheet }: StickyBarProps) {
         <div className="grid grid-cols-3 gap-1.5 min-[360px]:gap-2 max-w-md mx-auto">
           <ContactButton
             channel="call"
-            lead={{ source: "sticky-bar" }}
+            lead={barLead}
             label="Call"
             icon={<Phone className="w-3.5 h-3.5 min-[360px]:w-4 min-[360px]:h-4 shrink-0" />}
             className="rounded-xl bg-tealbrand-mint border border-tealbrand/25 text-ink text-[11px] min-[360px]:text-xs sm:text-sm font-semibold px-1.5 min-[360px]:px-2 !gap-1.5"
           />
           <ContactButton
             channel="whatsapp"
-            lead={{ source: "sticky-bar" }}
+            lead={barLead}
             label="WhatsApp"
             icon={<MessageCircle className="w-3.5 h-3.5 min-[360px]:w-4 min-[360px]:h-4 shrink-0" />}
             className="rounded-xl ref-gold-gradient text-ink text-[11px] min-[360px]:text-xs sm:text-sm font-semibold px-1.5 min-[360px]:px-2 shadow-gold !gap-1.5"

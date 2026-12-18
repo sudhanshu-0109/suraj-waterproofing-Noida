@@ -56,7 +56,7 @@ export function Process() {
         <SectionHeader
           headingId="process-heading"
           eyebrow="How It Works"
-          title="How does it work at Suraj Kumar Waterproofing?"
+          title="Our Waterproofing Inspection and Treatment Process"
           subtitle="Every job begins with an on-site moisture diagnosis before recommending a coating or membrane system."
         />
 

@@ -25,7 +25,7 @@ export function Projects() {
         <SectionHeader
           headingId="projects-heading"
           eyebrow="Site Highlights"
-          title="Real Before & After Site Work"
+          title="Waterproofing Projects and Site Applications"
           subtitle="Drag the comparison handle to inspect actual surface preparation and waterproof treatment stages from our site archive."
         />
 
@@ -79,6 +79,8 @@ export function Projects() {
                   <ReactCompareSliderImage
                     src={project.before}
                     alt={`Before waterproofing: ${project.service}`}
+                    loading="lazy"
+                    decoding="async"
                     style={{ objectFit: "cover", width: "100%", height: "100%" }}
                   />
                 }
@@ -86,6 +88,8 @@ export function Projects() {
                   <ReactCompareSliderImage
                     src={project.after}
                     alt={`After waterproofing: ${project.service}`}
+                    loading="lazy"
+                    decoding="async"
                     style={{ objectFit: "cover", width: "100%", height: "100%" }}
                   />
                 }
@@ -157,8 +161,9 @@ export function Projects() {
                   src={item.src}
                   alt={item.title}
                   loading="lazy"
+                  decoding="async"
                   width={320}
-                  height={220}
+                  height={200}
                   className="w-full aspect-[16/10] sm:h-32 sm:aspect-auto object-cover"
                 />
                 <figcaption className="p-3 text-[11px] text-ink font-medium leading-snug">
@@ -179,16 +184,22 @@ export function Projects() {
                   {isPlaying ? (
                     <video
                       src={vid.src}
+                      poster={vid.poster}
+                      preload="none"
                       controls
                       autoPlay
                       muted
                       playsInline
+                      width={320}
+                      height={176}
+                      aria-label={vid.title}
                       className="w-full h-44 object-cover rounded-xl bg-ink"
                     />
                   ) : (
                     <button
                       type="button"
                       onClick={() => setActiveVideoId(vid.id)}
+                      aria-label={`Load site video clip: ${vid.title}`}
                       className="w-full h-44 rounded-xl bg-tealbrand-ice border border-tealbrand/20 hover:border-tealbrand flex flex-col items-center justify-center gap-2 text-ink transition-colors"
                     >
                       <span className="w-11 h-11 rounded-full bg-tealbrand text-white flex items-center justify-center shadow-teal">

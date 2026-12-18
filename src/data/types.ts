@@ -1,12 +1,17 @@
 export type Service = {
   id: string;
+  slug: string;
   title: string;
+  seoTitle: string;
+  linkLabel: string;
+  inspectionButtonLabel: string;
   blurb: string;
   points: string[];
   waText: string;
   verified: boolean;
   previewImage: string;
   previewAlt: string;
+  internalNote?: string;
 };
 
 export type Brand = {

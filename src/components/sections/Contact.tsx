@@ -2,6 +2,7 @@ import { type MouseEvent, useMemo, useRef, useState } from "react";
 import {
   CheckCircle2,
   Clock,
+  ExternalLink,
   Mail,
   MapPin,
   MessageCircle,
@@ -89,7 +90,7 @@ export function Contact() {
           headingId="contact-heading"
           theme="dark"
           eyebrow="Book an Inspection"
-          title="Ready to Fix Your Leakage?"
+          title="Book a Waterproofing Site Inspection in Noida"
           subtitle="Book an on-site waterproofing inspection in Khora, Noida, or nearby Delhi NCR—or customize your pre-filled enquiry message below."
         />
 
@@ -360,28 +361,46 @@ export function Contact() {
 
             <aside className="ref-card rounded-3xl p-6 sm:p-7 space-y-3.5 bg-white">
               <h3 className="text-lg font-bold text-ink">{SITE.name}</h3>
-              <p className="text-sm text-ink-muted">
-                Base: <strong className="text-ink">{SITE.primaryLocation}</strong> (~20 km radius)
-              </p>
-              <div className="space-y-1.5 text-sm text-ink">
+              <address className="not-italic space-y-2.5 text-sm text-ink-muted">
                 <p>
-                  Phone / WhatsApp:{" "}
-                  <a href={`tel:${SITE.phone}`} className="text-tealbrand hover:underline font-bold">
-                    {SITE.phoneDisplay}
-                  </a>
+                  Address: <strong className="text-ink">{SITE.fullAddress}</strong>
                 </p>
-                <p>
-                  Email:{" "}
-                  <a
-                    href={`mailto:${SITE.email}`}
-                    className="text-tealbrand hover:underline font-bold break-all"
-                  >
-                    {SITE.email}
-                  </a>
+                <p className="text-xs">
+                  Core Service Hub: <span className="font-semibold text-ink">{SITE.primaryLocation}</span> (~20 km radius)
                 </p>
-              </div>
+                <div className="space-y-1.5 text-sm text-ink pt-0.5">
+                  <p>
+                    Phone / WhatsApp:{" "}
+                    <a href={`tel:${SITE.phone}`} className="text-tealbrand hover:underline font-bold">
+                      {SITE.phoneDisplay}
+                    </a>
+                  </p>
+                  <p>
+                    Email:{" "}
+                    <a
+                      href={`mailto:${SITE.email}`}
+                      className="text-tealbrand hover:underline font-bold break-all"
+                    >
+                      {SITE.email}
+                    </a>
+                  </p>
+                  {SITE.googleProfileUrl && (
+                    <p>
+                      <a
+                        href={SITE.googleProfileUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-tealbrand hover:text-tealbrand-dark underline decoration-tealbrand/35 underline-offset-2 font-semibold"
+                      >
+                        <span>View Google Business Profile</span>
+                        <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      </a>
+                    </p>
+                  )}
+                </div>
+              </address>
               <div className="flex items-start gap-2.5 text-sm text-ink-muted pt-1">
-                <Clock className="w-4 h-4 text-tealbrand mt-0.5 shrink-0" />
+                <Clock className="w-4 h-4 text-tealbrand mt-0.5 shrink-0" aria-hidden="true" />
                 <span>{SITE.hours}</span>
               </div>
             </aside>

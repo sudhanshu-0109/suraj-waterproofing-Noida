@@ -59,8 +59,8 @@ export function Areas() {
         <SectionHeader
           headingId="areas-heading"
           eyebrow="Find Us"
-          title={`Serving ${COVERAGE_CENTER.name} & Nearby NCR`}
-          subtitle={`Primary coverage centered at Khora Village, Noida, extending across Noida and nearby Delhi NCR localities within an approximate ${COVERAGE_RADIUS_KM} km radius.`}
+          title="Waterproofing Services in Khora, Noida and Nearby NCR"
+          subtitle={`Primary business location at Khora Village, Noida, with nearby Noida and Delhi NCR localities within an approximate ${COVERAGE_RADIUS_KM} km zone confirmed on enquiry.`}
         />
 
         <div className="grid lg:grid-cols-12 gap-6 items-stretch">
@@ -193,7 +193,7 @@ export function Areas() {
           <div className="lg:col-span-5 ref-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
             <div>
               <p className="text-xs font-bold uppercase tracking-widest text-tealbrand">
-                Verified &amp; Nearby Localities
+                Nearby Localities (availability confirmed on enquiry)
               </p>
 
               <div className="flex flex-wrap gap-2 mt-4">
@@ -233,15 +233,15 @@ export function Areas() {
                     {selectedArea.isCenter
                       ? "PRIMARY HUB"
                       : selectedArea.verified
-                      ? `~${selectedArea.distanceKm} KM • CORE`
+                      ? `~${selectedArea.distanceKm} KM • NEARBY`
                       : `~${selectedArea.distanceKm} KM • CONFIRM`}
                   </span>
                 </div>
                 <p className="text-sm text-ink-muted">
                   <strong className="text-ink">{selectedArea.zone}</strong> —{" "}
                   {selectedArea.isCenter
-                    ? "Primary service base in Khora Village, Noida."
-                    : `Approx. ${selectedArea.distanceKm} km from Khora Village.`}
+                    ? "Primary business base in Khora Village, Noida."
+                    : `Approx. ${selectedArea.distanceKm} km from Khora Village; inspection availability is confirmed on enquiry.`}
                 </p>
                 <p className="text-xs text-ink-muted">
                   Sites outside the ~{COVERAGE_RADIUS_KM} km Khora/Noida radius require prior

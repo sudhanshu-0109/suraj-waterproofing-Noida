@@ -6,20 +6,28 @@ import { useReducedMotion } from "../../hooks/useReducedMotion";
 import { ContactButton } from "./ContactButton";
 
 const NAV_LINKS = [
-  { href: "#services", label: "Services" },
-  { href: "#projects", label: "Projects" },
-  { href: "#process", label: "Process" },
-  { href: "#brands", label: "Brands" },
-  { href: "#areas", label: "Areas" },
-  { href: "#faq", label: "FAQ" },
-  { href: "#contact", label: "Contact" },
+  { hash: "#services", label: "Services" },
+  { hash: "#projects", label: "Projects" },
+  { hash: "#process", label: "Process" },
+  { hash: "#brands", label: "Brands" },
+  { hash: "#areas", label: "Areas" },
+  { hash: "#faq", label: "FAQ" },
+  { hash: "#contact", label: "Contact" },
 ];
 
 type NavProps = {
   onOpenSheet: () => void;
+  isSubpage?: boolean;
+  leadService?: string;
+  leadSource?: string;
 };
 
-export function Nav({ onOpenSheet }: NavProps) {
+export function Nav({
+  onOpenSheet,
+  isSubpage = false,
+  leadService,
+  leadSource = "nav",
+}: NavProps) {
   const reducedMotion = useReducedMotion();
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -68,6 +76,10 @@ export function Nav({ onOpenSheet }: NavProps) {
     return () => window.removeEventListener("scroll", onScroll);
   }, [reducedMotion, menuOpen]);
 
+  const prefix = isSubpage ? "/" : "";
+  const homeHref = isSubpage ? "/" : "#hero";
+  const navLead = leadService ? { service: leadService, source: leadSource } : { source: leadSource };
+
   return (
     <header
       className={`fixed top-0 inset-x-0 z-40 transition-transform duration-300 ${
@@ -75,7 +87,7 @@ export function Nav({ onOpenSheet }: NavProps) {
       }`}
     >
       <nav
-        aria-label="Primary navigation"
+        aria-label="Primary"
         className={`w-full border-b transition-colors duration-200 ${
           scrolled
             ? "bg-tealbrand-nav/95 backdrop-blur-md border-ink/10 shadow-sm"
@@ -84,7 +96,7 @@ export function Nav({ onOpenSheet }: NavProps) {
       >
         <div className="mx-auto max-w-7xl px-3 sm:px-6 h-[72px] flex items-center justify-between gap-2 sm:gap-4">
           <a
-            href="#hero"
+            href={homeHref}
             aria-label={`${SITE.name} home`}
             className="flex items-center min-h-[44px] py-1 shrink-0 min-w-0"
           >
@@ -99,9 +111,9 @@ export function Nav({ onOpenSheet }: NavProps) {
 
           <ul className="hidden lg:flex items-center gap-1">
             {NAV_LINKS.map((item) => (
-              <li key={item.href}>
+              <li key={item.hash}>
                 <a
-                  href={item.href}
+                  href={`${prefix}${item.hash}`}
                   className="px-3 py-2 rounded-lg text-sm font-medium text-ink/85 hover:text-tealbrand hover:bg-white/50 transition-colors"
                 >
                   {item.label}
@@ -114,16 +126,16 @@ export function Nav({ onOpenSheet }: NavProps) {
             <div className="hidden md:flex items-center gap-2.5">
               <ContactButton
                 channel="call"
-                lead={{ source: "nav" }}
+                lead={navLead}
                 label="Call"
-                icon={<Phone className="w-4 h-4" />}
+                icon={<Phone className="w-4 h-4" aria-hidden="true" />}
                 className="px-4 py-2 rounded-full border border-ink/15 bg-white/80 hover:bg-white text-sm text-ink font-semibold"
               />
               <ContactButton
                 channel="whatsapp"
-                lead={{ source: "nav" }}
+                lead={navLead}
                 label="Book Inspection"
-                icon={<MessageCircle className="w-4 h-4" />}
+                icon={<MessageCircle className="w-4 h-4" aria-hidden="true" />}
                 className="px-5 py-2.5 rounded-full bg-tealbrand hover:bg-tealbrand-dark text-sm text-white font-semibold shadow-teal"
               />
             </div>
@@ -156,9 +168,9 @@ export function Nav({ onOpenSheet }: NavProps) {
           >
             <ul className="grid gap-1 max-w-7xl mx-auto">
               {NAV_LINKS.map((item) => (
-                <li key={item.href}>
+                <li key={item.hash}>
                   <a
-                    href={item.href}
+                    href={`${prefix}${item.hash}`}
                     onClick={() => setMenuOpen(false)}
                     className="flex items-center min-h-[44px] px-3 rounded-xl text-ink hover:text-tealbrand hover:bg-tealbrand-mint/70 font-medium"
                   >

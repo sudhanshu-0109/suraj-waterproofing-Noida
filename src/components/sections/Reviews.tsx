@@ -33,7 +33,9 @@ export function Reviews() {
   const [emblaRef, emblaApi] = useEmblaCarousel({ align: "start", loop: false });
   const [selectedIndex, setSelectedIndex] = useState(0);
 
-  const hasVerifiedReviews = REVIEWS.some((r) => r.consent && !r.isSample);
+  const verifiedReviews = REVIEWS.filter((r) => r.consent && !r.isSample).slice(0, 4);
+  const hasVerifiedReviews = verifiedReviews.length > 0;
+  const visibleReviews = hasVerifiedReviews ? verifiedReviews : REVIEWS;
 
   const onSelect = useCallback(() => {
     if (!emblaApi) return;
@@ -48,10 +50,15 @@ export function Reviews() {
     };
   }, [emblaApi, onSelect]);
 
+  if (!hasVerifiedReviews && (!SITE.showSampleReviews || REVIEWS.length === 0)) {
+    return null;
+  }
+
   return (
     <section
       id="reviews"
       aria-labelledby="reviews-heading"
+      data-nosnippet={!hasVerifiedReviews ? "" : undefined}
       className="py-16 sm:py-20 ref-mint-gradient border-b border-ink/10"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
@@ -82,7 +89,7 @@ export function Reviews() {
 
         <div className="overflow-hidden" ref={emblaRef}>
           <div className="flex gap-4 sm:gap-5">
-            {REVIEWS.map((review) => {
+            {visibleReviews.map((review) => {
               const initials = review.name
                 .split(" ")
                 .slice(0, 2)
@@ -166,7 +173,7 @@ export function Reviews() {
               <ChevronRight className="w-5 h-5" />
             </button>
             <div className="flex items-center gap-0.5 ml-1" role="group" aria-label="Review pagination">
-              {REVIEWS.map((_, idx) => (
+              {visibleReviews.map((_, idx) => (
                 <button
                   key={idx}
                   type="button"

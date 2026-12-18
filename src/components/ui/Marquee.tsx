@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
 
 type MarqueeProps<T> = {
@@ -17,6 +17,11 @@ export function Marquee<T>({
   ariaLabel,
 }: MarqueeProps<T>) {
   const reducedMotion = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   if (reducedMotion) {
     return (
@@ -28,6 +33,9 @@ export function Marquee<T>({
     );
   }
 
+  // Render one canonical track in SSR/prerendered HTML and append the aria-hidden clone after hydration.
+  const tracks = mounted ? [0, 1] : [0];
+
   return (
     <div
       aria-label={ariaLabel}
@@ -35,11 +43,11 @@ export function Marquee<T>({
     >
       <div
         className={`flex w-max gap-4 py-1 ${
-          reverse ? "animate-marquee-reverse" : "animate-marquee"
+          mounted ? (reverse ? "animate-marquee-reverse" : "animate-marquee") : ""
         } group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused]`}
         style={{ animationDuration: `${speedSeconds}s` }}
       >
-        {[0, 1].map((dup) => (
+        {tracks.map((dup) => (
           <div key={dup} aria-hidden={dup === 1} className="flex shrink-0 gap-4">
             {items.map((item, idx) => (
               <div key={`${dup}-${idx}`} className="shrink-0">

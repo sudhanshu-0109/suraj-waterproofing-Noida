@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, MessageCircle } from "lucide-react";
 import { FAQS } from "../../data/faqs";
+import type { Faq as FaqEntry } from "../../data/types";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
 import { gsap } from "../../lib/gsap";
 import { ContactButton } from "../ui/ContactButton";
@@ -100,16 +101,34 @@ function FaqItem({
   );
 }
 
-export function Faq() {
+export function FaqAccordion({ items }: { items: FaqEntry[] }) {
   const reducedMotion = useReducedMotion();
-  const [openId, setOpenId] = useState<string | null>(FAQS[0]?.id ?? null);
+  const [openId, setOpenId] = useState<string | null>(items[0]?.id ?? null);
 
+  return (
+    <div className="space-y-3">
+      {items.map((item) => (
+        <FaqItem
+          key={item.id}
+          id={item.id}
+          question={item.q}
+          answer={item.a}
+          isOpen={openId === item.id}
+          onToggle={() => setOpenId((prev) => (prev === item.id ? null : item.id))}
+          reducedMotion={reducedMotion}
+        />
+      ))}
+    </div>
+  );
+}
+
+export function Faq() {
   return (
     <section id="faq" aria-labelledby="faq-heading" className="py-16 sm:py-20 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 grid lg:grid-cols-12 gap-8 items-start">
         {/* Left Deep Teal CTA card matching reference video frame 15 */}
         <aside className="lg:col-span-4 ref-teal-gradient rounded-3xl p-7 sm:p-8 text-white shadow-card-hover lg:sticky lg:top-24">
-          <h3 className="font-display text-2xl font-bold text-white">Still have questions?</h3>
+          <p className="font-display text-2xl font-bold text-white">Still have questions?</p>
           <p className="text-sm text-tealbrand-mint/90 mt-3 leading-relaxed">
             Send photos of your roof, bathroom, or wall seepage and get clear guidance before booking
             a site visit.
@@ -119,7 +138,7 @@ export function Faq() {
               channel="whatsapp"
               lead={{ source: "faq-sidebar" }}
               label="Book Site Inspection"
-              icon={<MessageCircle className="w-4 h-4" />}
+              icon={<MessageCircle className="w-4 h-4" aria-hidden="true" />}
               className="w-full rounded-xl ref-gold-gradient hover:brightness-105 text-ink font-semibold px-5 py-3.5 shadow-gold text-sm"
             />
           </div>
@@ -131,22 +150,10 @@ export function Faq() {
             id="faq-heading"
             className="font-display text-3xl sm:text-4xl font-bold text-ink mb-6"
           >
-            Frequently Asked Questions
+            Waterproofing FAQs: Leakage, Seepage and Treatment
           </h2>
 
-          <div className="space-y-3">
-            {FAQS.map((item) => (
-              <FaqItem
-                key={item.id}
-                id={item.id}
-                question={item.q}
-                answer={item.a}
-                isOpen={openId === item.id}
-                onToggle={() => setOpenId((prev) => (prev === item.id ? null : item.id))}
-                reducedMotion={reducedMotion}
-              />
-            ))}
-          </div>
+          <FaqAccordion items={FAQS} />
         </div>
       </div>
     </section>

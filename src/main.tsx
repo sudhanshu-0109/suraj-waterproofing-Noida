@@ -6,18 +6,19 @@ import "./index.css";
 const rootEl = document.getElementById("root")!;
 const hasPrerenderedMarkup =
   rootEl.hasChildNodes() && rootEl.innerHTML.trim() !== "<!--SSR_OUTLET-->";
+const currentPath = typeof window !== "undefined" ? window.location.pathname : "/";
 
 if (hasPrerenderedMarkup) {
   hydrateRoot(
     rootEl,
     <StrictMode>
-      <App />
+      <App pathname={currentPath} />
     </StrictMode>
   );
 } else {
   createRoot(rootEl).render(
     <StrictMode>
-      <App />
+      <App pathname={currentPath} />
     </StrictMode>
   );
 }
