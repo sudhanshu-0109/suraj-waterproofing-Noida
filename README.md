@@ -180,7 +180,7 @@ All configurable variables are listed in [`.env.example`](.env.example):
 | Variable | Required | Scope | Purpose |
 | --- | --- | --- | --- |
 | `VITE_GA_MEASUREMENT_ID` | Optional | Public (Browser) | Google Analytics 4 Measurement ID (`G-XXXXXXXXXX`). Legacy fallback `VITE_GA4_ID` is also read by `src/lib/analytics.ts`. |
-| `VITE_SITE_URL` | **Required for Production (`npm run build`)** | Build + Browser | Canonical domain URL without trailing slash (for example `https://suraj-kumar-waterproofing.vercel.app` or a custom domain). `scripts/prerender.mjs` fails production builds if missing or invalid, and injects `<link rel="canonical">`, `og:url`, absolute `og:image`, and generates `dist/sitemap.xml`, `dist/robots.txt`, and `dist/llms.txt`. |
+| `VITE_SITE_URL` | **Required for Production (`npm run build`)** | Build + Browser | Canonical domain URL without trailing slash. Defaults to `https://suraj-kumar-waterproofing.vercel.app` in [`.env.production`](.env.production); override in Vercel Project Settings when connecting a custom domain. `scripts/prerender.mjs` fails production builds if empty or invalid, and injects `<link rel="canonical">`, `og:url`, absolute `og:image`, and generates `dist/sitemap.xml`, `dist/robots.txt`, and `dist/llms.txt`. |
 
 ### Security Guidelines
 
