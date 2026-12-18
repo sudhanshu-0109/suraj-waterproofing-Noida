@@ -6,7 +6,7 @@ Official web platform for **Suraj Kumar Waterproofing**, designed and engineered
 | --- | --- |
 | **Client** | Suraj Kumar Waterproofing |
 | **Development Partner** | [groww-it](https://groww-it.com/) |
-| **Live Production URL** | https://suraj-kumar-waterproofing.vercel.app/ |
+| **Live Production URL** | https://surajkumarwaterproofing.vercel.app/ |
 | **Primary Location** | Khora Village, Noida, Uttar Pradesh (~20 km NCR radius) |
 | **Application Type** | Single-Page React + TypeScript Web Application with Static Prerendering |
 | **Hosting Platform** | Vercel (Static Vite Build) |
@@ -78,7 +78,7 @@ This website is built to solve three core business needs:
 | **UI & Media Components** | Lucide React (`^0.468.0`), Embla Carousel React (`^8.5.1`), React Compare Slider (`^3.1.0`) |
 | **Linting & Quality Checks** | ESLint 9 (`eslint.config.js`), TypeScript ESLint, `scripts/verify-content.mjs` |
 | **Backend Services** | None — purely static frontend with client-side deep-link contact routing |
-| **Hosting Platform** | Vercel (`https://suraj-kumar-waterproofing.vercel.app/`, configured in `vercel.json`) |
+| **Hosting Platform** | Vercel (`https://surajkumarwaterproofing.vercel.app/`, configured in `vercel.json`) |
 
 ---
 
@@ -180,7 +180,7 @@ All configurable variables are listed in [`.env.example`](.env.example):
 | Variable | Required | Scope | Purpose |
 | --- | --- | --- | --- |
 | `VITE_GA_MEASUREMENT_ID` | Optional | Public (Browser) | Google Analytics 4 Measurement ID (`G-XXXXXXXXXX`). Legacy fallback `VITE_GA4_ID` is also read by `src/lib/analytics.ts`. |
-| `VITE_SITE_URL` | **Required for Production (`npm run build`)** | Build + Browser | Canonical domain URL without trailing slash. Defaults to `https://suraj-kumar-waterproofing.vercel.app` in [`.env.production`](.env.production); override in Vercel Project Settings when connecting a custom domain. `scripts/prerender.mjs` fails production builds if empty or invalid, and injects `<link rel="canonical">`, `og:url`, absolute `og:image`, and generates `dist/sitemap.xml`, `dist/robots.txt`, and `dist/llms.txt`. |
+| `VITE_SITE_URL` | **Required for Production (`npm run build`)** | Build + Browser | Canonical domain URL without trailing slash. Defaults to `https://surajkumarwaterproofing.vercel.app` in [`.env.production`](.env.production); override in Vercel Project Settings when connecting a custom domain. `scripts/prerender.mjs` fails production builds if empty or invalid, and injects `<link rel="canonical">`, `og:url`, absolute `og:image`, and generates `dist/sitemap.xml`, `dist/robots.txt`, and `dist/llms.txt`. |
 
 ### Security Guidelines
 
@@ -192,7 +192,7 @@ All configurable variables are listed in [`.env.example`](.env.example):
 
 ## Vercel Deployment Guide
 
-**Production Deployment:** https://suraj-kumar-waterproofing.vercel.app/ (verified live, `HTTP 200`).
+**Production Deployment:** https://surajkumarwaterproofing.vercel.app/ (verified live, `HTTP 200`).
 
 1. Push updates to the connected GitHub repository (verify `media/` and `UI-Design.mp4` remain excluded by `.gitignore`).
 2. Vercel automatically builds from the detected `Vite` configuration declared in [`vercel.json`](vercel.json):
@@ -200,9 +200,9 @@ All configurable variables are listed in [`.env.example`](.env.example):
    - **Install Command**: `npm install`
    - **Build Command**: `npm run build`
    - **Output Directory**: `dist`
-3. Under **Project Settings → Environment Variables**, set `VITE_SITE_URL` to `https://suraj-kumar-waterproofing.vercel.app` (or your custom domain once connected) and optionally `VITE_GA_MEASUREMENT_ID`, then redeploy so `dist/index.html` canonical tags, `dist/sitemap.xml`, and `dist/robots.txt` reflect that domain.
+3. Under **Project Settings → Environment Variables**, set `VITE_SITE_URL` to `https://surajkumarwaterproofing.vercel.app` (or your custom domain once connected) and optionally `VITE_GA_MEASUREMENT_ID`, then redeploy so `dist/index.html` canonical tags, `dist/sitemap.xml`, and `dist/robots.txt` reflect that domain.
 4. Post-deployment verification checklist:
-   - Live site (`https://suraj-kumar-waterproofing.vercel.app/`) serves over HTTPS with zero console errors.
+   - Live site (`https://surajkumarwaterproofing.vercel.app/`) serves over HTTPS with zero console errors.
    - `robots.txt`, `sitemap.xml`, and security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`) are active.
    - Contact links (`tel:+916209378221`, WhatsApp `916209378221`, `mailto:surajkumarwaterproofing@gmail.com`) launch as expected.
    - All four videos under `/videos/` load on demand when clicked.
@@ -282,7 +282,7 @@ Still pending owner confirmation:
 6. Confirmed inspection-to-handover process steps (`src/data/faqs.ts`).
 7. 3–4 genuine consented Google Business Profile reviews (`src/data/reviews.ts`).
 8. AI crawler access policy in `public/robots.txt` / `scripts/prerender.mjs`.
-9. Custom domain registration/connection and `VITE_SITE_URL` update in Vercel Project Settings (currently retaining `https://suraj-kumar-waterproofing.vercel.app`).
+9. Custom domain registration/connection and `VITE_SITE_URL` update in Vercel Project Settings (currently retaining `https://surajkumarwaterproofing.vercel.app`).
 
 ### Planned Future Enhancements (Not Yet Implemented)
 

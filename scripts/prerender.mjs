@@ -31,7 +31,7 @@ function resolveSiteUrl() {
     console.error(
       [
         "ERROR: VITE_SITE_URL is required for production builds.",
-        "Set VITE_SITE_URL (for example https://suraj-kumar-waterproofing.vercel.app) in your",
+        "Set VITE_SITE_URL (for example https://surajkumarwaterproofing.vercel.app) in your",
         "environment or .env.local / Vercel Project Settings before running `npm run build`.",
       ].join("\n")
     );
